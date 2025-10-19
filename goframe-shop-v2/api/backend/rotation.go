@@ -10,8 +10,9 @@ type RotationReq struct {
 	Link   string `json:"link"    v:"required#图片链接不能为空" dc:"图片链接"`
 	Sort   int    `json:"sort"    dc:"排序"`
 }
+
 type RotationRes struct {
-	RotationId int `json:"rotationId"`
+	RotationId int `json:"rotation_id"`
 }
 
 type RotationDeleteReq struct {
@@ -28,6 +29,7 @@ type RotationUpdateReq struct {
 	Id     uint   `json:"id"      v:"min:1#请选择需要修改的轮播图" dc:"轮播图Id"`
 	Sort   int    `json:"sort"       dc:"跳转链接"`
 }
+
 type RotationUpdateRes struct {
 	Id uint `json:"id"`
 }
@@ -37,6 +39,7 @@ type RotationGetListCommonReq struct {
 	Sort   int `json:"sort"   in:"query" dc:"排序类型"`
 	CommonPaginationReq
 }
+
 type RotationGetListCommonRes struct {
 	//g.Meta `mime:"text/html" type:"string" example:"<html/>"`
 	List  interface{} `json:"list" description:"列表"`
