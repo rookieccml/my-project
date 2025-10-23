@@ -45,3 +45,7 @@ func (s *sLogin) Login(ctx context.Context, in model.UserLoginInput) error {
 	})
 	return nil
 }
+
+func (s *sLogin) Logout(ctx context.Context) error {
+	return service.Session().RemoveUser(ctx)
+}
