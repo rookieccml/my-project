@@ -49,11 +49,7 @@ var (
 					service.Middleware().Ctx,
 					service.Middleware().ResponseHandler,
 				)
-				// //gtoken中间件绑定
-				// err := gfAdminToken.Middleware(ctx, group)
-				// if err != nil {
-				// 	panic(err)
-				// }
+
 				group.Bind(
 					controller.Hello,        //示例
 					controller.Rotation,     //轮播图
@@ -64,6 +60,7 @@ var (
 					controller.Admin.List,   //管理员
 					controller.Login,        //登录
 					controller.Data,         //数据大屏
+					controller.Role,         //角色
 				)
 				// Special handler that needs authentication.
 				group.Group("/", func(group *ghttp.RouterGroup) {
