@@ -74,6 +74,9 @@ var (
 					group.ALLMap(g.Map{
 						"/backend/admin/info": controller.Admin.Info,
 					})
+					group.Bind(
+						controller.File, //文件上传
+					)
 				})
 			})
 			s.Run()
