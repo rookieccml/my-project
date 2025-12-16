@@ -55,8 +55,8 @@ func (s *sFile) Upload(ctx context.Context, in model.FileUploadInput) (out *mode
 	//入库
 	data := entity.FileInfo{
 		Name:   fileName,
-		Src:    gfile.Join(uploadPath, dateDirName, fileName),
-		Url:    gfile.Join(uploadPath, dateDirName, fileName),
+		Src:    "/upload/" + dateDirName + "/" + fileName, //gfile.Join(uploadPath, dateDirName, fileName)效果一样
+		Url:    "/upload/" + dateDirName + "/" + fileName, //gfile.Join(uploadPath, dateDirName, fileName)效果一样
 		UserId: gconv.Int(ctx.Value(consts.CtxAdminId)),
 	}
 	id, err := dao.FileInfo.Ctx(ctx).Data(data).OmitEmpty().InsertAndGetId()
